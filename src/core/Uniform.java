@@ -26,6 +26,7 @@ public class Uniform<T> {
     private int[] resultArray = new int[1];
     // reference for variable location in program
     private int variableRef;
+    private String varName;
     // reference for multiple variable locations in program
     private HashMap<String, Integer> variableRefMap;
     public Uniform(String dataType, T data)
@@ -36,6 +37,7 @@ public class Uniform<T> {
     // get and store reference for program variable with name
     public void locateVariable(int programRef, String variableName)
     {
+        varName = variableName;
         if (dataType.equals("Light"))
         {
             variableRefMap = new HashMap<String, Integer>();
@@ -90,7 +92,7 @@ public class Uniform<T> {
     {
         // if program does not reference variable, exit
         if (variableRef == -1){
-            System.out.println("Variable not found in program");
+            System.out.println("Variable: " + this.varName + " not found in program");
             return; 
         }
         if (dataType.equals("int"))
